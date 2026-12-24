@@ -1,33 +1,104 @@
 <!doctype html>
-<html lang="en">
+<html lang="tl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07152e"><title>A Christmas Greeting — Jay Al</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pamaskong Bati mula kay Jay</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#061329;color:#fff;font-family:Georgia,'Times New Roman',serif}body{min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#17345b 0,#08172f 55%,#030a18 100%)}
-.stage{position:relative;width:min(100vw,calc((100svh - 20px)*.86));height:min(96svh,calc(100vw/.86));max-height:100svh;aspect-ratio:0.86;overflow:hidden;box-shadow:0 0 50px #d89b3c44;border:1px solid #d7bd8a;border-radius:16px;background:#07152e}
-.scene{position:absolute;inset:0;display:none;animation:fade .7s ease}.scene.active{display:block}.scene img{width:100%;height:100%;object-fit:contain;display:block}.hotspot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:24px;outline-offset:4px}.hotspot:focus-visible{outline:2px solid #ffe5a1}.entrance{left:19%;right:19%;bottom:9%;height:14%}.parol{left:25%;right:25%;top:19%;height:48%;border-radius:50%}.ready{left:17%;right:17%;bottom:8%;height:16%}.gift{width:34%;height:28%;}.g1{left:8%;top:31%}.g2{right:8%;top:31%}.g3{left:8%;top:62%}.g4{right:8%;top:62%}
-.music{position:absolute;z-index:10;right:12px;top:12px;border:1px solid #f5d89b;background:#091a32dc;color:#ffe6b1;border-radius:22px;padding:9px 13px;font-size:13px;box-shadow:0 0 16px #ffc75b66;cursor:pointer}.back{position:absolute;z-index:10;left:12px;top:12px;border:1px solid #f5d89b;background:#091a32dc;color:#ffe6b1;border-radius:22px;padding:8px 12px;cursor:pointer;display:none}.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-12px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}.modal{position:absolute;z-index:20;inset:0;background:#020817c9;display:none;place-items:center;padding:24px}.modal.show{display:grid}.paper{max-width:330px;text-align:center;padding:28px 22px;border:1px solid #f4d28d;border-radius:18px;background:linear-gradient(145deg,#132b4d,#07152c);box-shadow:0 0 32px #f5bd5570}.paper h2{color:#ffe2a4;margin:0 0 12px}.paper p{line-height:1.6;margin:0 0 20px}.paper button{border:1px solid #f5d89b;background:#7d1520;color:white;border-radius:22px;padding:10px 22px;font:inherit;cursor:pointer}@keyframes fall{to{transform:translateY(110vh) translateX(25px);opacity:.1}}@keyframes fade{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
-@media(min-width:700px){.stage{width:min(470px,calc((100svh - 24px)*.86));height:min(96svh,calc(470px/.86))}}
-</style></head>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(#0b1440,#2a1b52);background-attachment:fixed;color:#fff8e7;font:17px/1.6 Georgia,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none}
+main{position:relative;width:min(90vw,30rem);padding:4rem 0}
+h1{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.2}
+section[hidden]{display:none}
+button{font:inherit;cursor:pointer;color:#2a1b00;background:#ffd166;border:0;border-radius:99px;padding:.6rem 1.4rem}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button[hidden]{display:none}
+#parol{background:none;padding:0;width:min(82vw,20rem);filter:grayscale(.7) brightness(.6);transition:.8s}
+#parol.on{filter:drop-shadow(0 0 30px #ffd166)}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.gifts button{min-height:11rem;border-radius:18px;background:radial-gradient(circle,#fff 30%,#ffd166);border:4px solid #fff8e7;box-shadow:0 0 22px #ffd16699;color:#2a1b52;font-size:5.5rem;line-height:1.1;padding:.8rem}
+.gifts button.open{background:#fff8e7;font-size:1.1rem;line-height:1.5}
+#mute{position:fixed;top:12px;right:12px;z-index:2;font-size:.85rem}
+.bulb{fill:#fff6d5}
+#parol.on{animation:sway 4s ease-in-out infinite alternate}
+#parol.on .bulb{animation:blink .9s infinite}
+#parol.on .tas{animation:sway 1.8s ease-in-out infinite alternate}
+@keyframes blink{50%{opacity:.25}}
+@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+@media(prefers-reduced-motion:reduce){#parol,#parol *{animation:none!important}}
+</style>
+</head>
 <body>
-<div class="snow" id="snow"></div>
-<main class="stage" aria-label="Christmas greeting from Jay Al">
-<button class="music" id="music">♫ Music Off</button><button class="back" id="back">← Back</button>
-<section class="scene active" id="s0"><img src="entrance.jpg" alt="Snowy Christmas village entrance with glowing lights"><button class="hotspot entrance" aria-label="Continue to the parol" onclick="go(1)"></button></section>
-<section class="scene" id="s1"><img src="parol.jpg" alt="Glowing Filipino Christmas parol in a snowy village"><button class="hotspot parol" aria-label="Light the parol" onclick="go(2)"></button></section>
-<section class="scene" id="s2"><img src="greeting.jpg" alt="Your Christmas greeting is ready"><button class="hotspot ready" aria-label="Open the gifts" onclick="go(3)"></button></section>
-<section class="scene" id="s3"><img src="gifts.jpg" alt="Four glowing golden Christmas gifts"><button class="hotspot gift g1" aria-label="Open gift one" onclick="gift(0)"></button><button class="hotspot gift g2" aria-label="Open gift two" onclick="gift(1)"></button><button class="hotspot gift g3" aria-label="Open gift three" onclick="gift(2)"></button><button class="hotspot gift g4" aria-label="Open gift four" onclick="gift(3)"></button></section>
-<div class="modal" id="modal"><div class="paper"><h2 id="mtitle"></h2><p id="mtext"></p><button onclick="closeGift()">Close</button></div></div>
+<canvas id="c"></canvas>
+<button id="mute">🔇 Music off</button>
+<main>
+<section id="s1">
+  <h1>May nagpadala sa'yo ng kaunting liwanag ✨</h1>
+  <button id="parol" aria-label="Pailawin ang parol">
+    <svg viewBox="0 0 320 380" width="100%"><defs><linearGradient id="r" x2="1" y2="1"><stop stop-color="#ff6b6b"/><stop offset="1" stop-color="#a4133c"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#f3722c"/></linearGradient><radialGradient id="c"><stop stop-color="#fff6d5"/><stop offset="1" stop-color="#ffb703"/></radialGradient></defs><path d="M160,160L123.6,109.8L160.0,22.0Z" fill="url(#r)"/><path d="M160,160L160.0,22.0L196.4,109.8Z" fill="url(#g)"/><path d="M160,160L196.4,109.8L291.2,117.4Z" fill="url(#r)"/><path d="M160,160L291.2,117.4L219.0,179.2Z" fill="url(#g)"/><path d="M160,160L219.0,179.2L241.1,271.6Z" fill="url(#r)"/><path d="M160,160L241.1,271.6L160.0,222.0Z" fill="url(#g)"/><path d="M160,160L160.0,222.0L78.9,271.6Z" fill="url(#r)"/><path d="M160,160L78.9,271.6L101.0,179.2Z" fill="url(#g)"/><path d="M160,160L101.0,179.2L28.8,117.4Z" fill="url(#r)"/><path d="M160,160L28.8,117.4L123.6,109.8Z" fill="url(#g)"/><path d="M160.0,22.0L196.4,109.8L291.2,117.4L219.0,179.2L241.1,271.6L160.0,222.0L78.9,271.6L101.0,179.2L28.8,117.4L123.6,109.8Z" fill="none" stroke="#ffe29a" stroke-width="5" stroke-linejoin="round"/><circle cx="160" cy="160" r="112" fill="none" stroke="#2ec4b6" stroke-width="10"/><circle cx="160" cy="160" r="112" fill="none" stroke="#ffe29a" stroke-width="2"/><circle class="bulb" cx="160.0" cy="48.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="189.0" cy="51.8" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="216.0" cy="63.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="239.2" cy="80.8" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="257.0" cy="104.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="268.2" cy="131.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="272.0" cy="160.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="268.2" cy="189.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="257.0" cy="216.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="239.2" cy="239.2" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="216.0" cy="257.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="189.0" cy="268.2" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="160.0" cy="272.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="131.0" cy="268.2" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="104.0" cy="257.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="80.8" cy="239.2" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="63.0" cy="216.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="51.8" cy="189.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="48.0" cy="160.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="51.8" cy="131.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="63.0" cy="104.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="80.8" cy="80.8" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="104.0" cy="63.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="131.0" cy="51.8" r="4.5" style="animation-delay:0.6s"/><circle cx="160" cy="160" r="48" fill="url(#c)" stroke="#ffe29a" stroke-width="4"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(0 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(45 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(90 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(135 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(180 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(225 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(270 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(315 160 160)"/><circle cx="160" cy="160" r="14" fill="#fff6d5"/><g class="tas" style="transform-origin:241px 272px"><circle cx="241" cy="280" r="15" fill="url(#g)" stroke="#ffe29a" stroke-width="3"/><path d="M241,294q-12,30 -24,50" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q-9,30 -18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q-6,30 -12,58" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q-3,30 -6,62" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q0,30 0,66" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q3,30 6,62" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q6,30 12,58" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q9,30 18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q12,30 24,50" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="tas" style="transform-origin:79px 272px"><circle cx="79" cy="280" r="15" fill="url(#g)" stroke="#ffe29a" stroke-width="3"/><path d="M79,294q-12,30 -24,50" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q-9,30 -18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q-6,30 -12,58" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q-3,30 -6,62" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q0,30 0,66" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q3,30 6,62" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q6,30 12,58" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q9,30 18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q12,30 24,50" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+  </button>
+  <p id="hint">I-tap ang parol para umilaw</p>
+  <button id="go" hidden>Buksan ang bati 🎁</button>
+</section>
+<section id="s2" hidden>
+  <h1>Apat na regalo para sa'yo at sa pamilya mo</h1>
+  <p>I-tap ang bawat isa</p>
+  <div class="gifts">
+    <button data-m="❤️ Pagmamahal: sana laging may yakap na naghihintay sa'yo pag-uwi.">🎁</button>
+    <button data-m="💪 Lakas: kayang-kaya mo ang anumang dala ng bagong taon.">🎁</button>
+    <button data-m="🙏 Pag-asa: ang mga dasal mo ay may sagot sa tamang panahon.">🎁</button>
+    <button data-m="🍚 Kasaganaan: sana hindi mawalan ng laman ang inyong hapag.">🎁</button>
+  </div>
+  <button id="last" hidden>Tingnan ang huling sorpresa 🎄</button>
+</section>
+<section id="s3" hidden>
+  <h1>Maligayang Pasko at Manigong Bagong Taon!</h1>
+  <p>Kung naging mabigat ang taon mo, tandaan mong nakarating ka pa rin dito. Sana mapuno ng tawanan ang inyong bahay, at magningning ka gaya ng parol sa gabi. 🌟</p>
+  <p>Nagmamahal,<br>Jay</p>
+  <button onclick="location.reload()">Ulitin ↻</button>
+</section>
 </main>
 <script>
-const scenes=[...document.querySelectorAll('.scene')],back=document.getElementById('back');let current=0;
-function go(n){scenes[current].classList.remove('active');current=n;scenes[current].classList.add('active');back.style.display=n?'block':'none';if(n===1)startMusic()}
-back.onclick=()=>go(Math.max(0,current-1));
-const gifts=[['🎁 Gift of Joy','May your home be filled with laughter, happy memories, and little moments that make life beautiful.'],['❤️ Gift of Love','May love bring your family closer and remind you that you are never alone.'],['⭐ Gift of Hope','May every new day bring courage, brighter possibilities, and renewed hope.'],['👨‍👩‍👧‍👦 Gift of Blessings','Wishing you and your family good health, peace, protection, and countless blessings.']];
-function gift(i){document.getElementById('mtitle').textContent=gifts[i][0];document.getElementById('mtext').textContent=gifts[i][1];document.getElementById('modal').classList.add('show')}
-function closeGift(){document.getElementById('modal').classList.remove('show')}
-const snow=document.getElementById('snow');for(let i=0;i<48;i++){let f=document.createElement('i');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
-let ctx=null,timer=null,on=false;function startMusic(){if(on)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();on=true;document.getElementById('music').textContent='♫ Music On';const notes=[261.63,329.63,392,523.25];let k=0;timer=setInterval(()=>{if(!on)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[k++%notes.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.2);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.25)},650)}catch(e){on=false}}
-function stopMusic(){on=false;clearInterval(timer);document.getElementById('music').textContent='♫ Music Off'}document.getElementById('music').onclick=()=>on?stopMusic():startMusic();
-</script></body></html>
+const $=id=>document.getElementById(id);
+function show(id){['s1','s2','s3'].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
+// Jingle Bells (public domain)
+let ac,timer,n=0;
+const tune=[659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0,698,698,698,698,698,659,659,659,659,587,587,659,587,0,784,0];
+function music(on){
+  clearInterval(timer);timer=null;
+  $('mute').textContent=on?'🔊 Music on':'🔇 Music off';
+  if(!on)return;
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  timer=setInterval(()=>{const f=tune[n++%tune.length];if(!f)return;
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)},220);
+}
+$('mute').onclick=()=>music(!timer);
+$('parol').onclick=()=>{$('parol').classList.add('on');$('hint').hidden=true;$('go').hidden=false;if(!timer)music(true)};
+$('go').onclick=()=>show('s2');
+let opened=0;
+document.querySelectorAll('.gifts button').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('open'))return;
+  b.classList.add('open');b.textContent=b.dataset.m;
+  if(++opened===4)$('last').hidden=false;
+});
+let fire=false,bits=[];
+$('last').onclick=()=>{show('s3');fire=true};
+const c=$('c'),x=c.getContext('2d');
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+const snow=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+1}));
+let f=0;
+(function draw(){
+  x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';
+  snow.forEach(s=>{s.y=(s.y+s.r/2000)%1;x.beginPath();x.arc(s.x*c.width,s.y*c.height,s.r,0,7);x.fill()});
+  if(fire&&f++%40===0){const px=Math.random()*c.width,py=Math.random()*c.height/2,h=Math.random()*360;
+    for(let i=0;i<40;i++){const a=i/40*6.28,v=1+Math.random()*3;bits.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,h,l:60})}}
+  bits=bits.filter(p=>p.l-->0);
+  bits.forEach(p=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.04;x.fillStyle=`hsla(${p.h},100%,65%,${p.l/60})`;x.fillRect(p.x,p.y,3,3)});
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
