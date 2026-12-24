@@ -1,117 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07172d">
-<title>A Little Light for You ✨</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07152e"><title>A Christmas Greeting — Jay Al</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;color:#fff8e8;background:#06152b;overflow-x:hidden;text-align:center}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.flake{position:absolute;top:-20px;color:white;opacity:.7;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-button{cursor:pointer;font-family:inherit}
-#entrance{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:25px;background:radial-gradient(ellipse at center,#183b60 0%,#0b1d39 55%,#030918 100%);transition:opacity 1s,visibility 1s}
-#entrance.hide{opacity:0;visibility:hidden}
-.eyebrow{letter-spacing:5px;color:#e9c978;font-size:12px}
-.main-title{font-size:clamp(36px,9vw,60px);line-height:1.15;margin:25px 0;text-shadow:0 0 30px #f6d88966}
-.parol{width:190px;height:190px;position:relative;margin:25px auto 45px;animation:glow 2s infinite alternate}
-.parol svg{width:100%;height:100%;overflow:visible}
-@keyframes glow{from{filter:drop-shadow(0 0 8px #ffc94d)}to{filter:drop-shadow(0 0 32px #ffd65d)}}
-.open-btn{border:1px solid #f6d17c;background:linear-gradient(135deg,#e9b94f,#a76b25);color:#172039;border-radius:50px;padding:18px 38px;font-size:18px;box-shadow:0 0 30px #f4c45b55}
-.sub{color:#d2d9e5;font-family:Arial,sans-serif;font-size:14px}
-#main{display:none;min-height:100vh;padding-bottom:60px}
-.hero{padding:65px 20px 20px;background:radial-gradient(ellipse at top,#17405a,#07172d 75%)}
-.hero h1{font-size:clamp(32px,7vw,48px);color:#f5d47d;line-height:1.25}
-.hero p{font:16px/1.8 Arial,sans-serif;color:#d8e5ec}
-.tree{font-size:145px;line-height:1.2;filter:drop-shadow(0 0 25px #e7c45a55);animation:sway 4s ease-in-out infinite alternate}
-@keyframes sway{to{transform:rotate(3deg)}}
-.section-title{font-size:34px;color:#f5d47d;margin:30px 0 12px}
-.gifts{max-width:650px;margin:35px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gift{min-height:165px;border:1px solid #d7b96b;border-radius:25px;background:linear-gradient(145deg,#19334c,#10243c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.3s;box-shadow:0 8px 25px #0003}
-.gift:active{transform:scale(.96)}
-.gift .emoji{font-size:55px;transition:.3s}
-.gift:hover .emoji{transform:translateY(-7px) scale(1.12)}
-.gift span:last-child{font-size:17px}
-#messageBox{display:none;position:fixed;inset:0;z-index:20;background:#000b;align-items:center;justify-content:center;padding:22px}
-.message{max-width:420px;width:100%;padding:38px 25px;border:1px solid #e6c574;border-radius:25px;background:linear-gradient(145deg,#193b55,#091a32);box-shadow:0 0 50px #dcb75b33;animation:pop .4s ease}
-@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-.message h2{color:#f4d17c;font-size:30px}
-.message p{font:17px/1.8 Arial,sans-serif;color:#e4eaf1}
-.close{margin-top:20px;padding:12px 28px;border-radius:30px;border:1px solid #e8ca7d;color:#fff;background:#263e57}
-.music{position:fixed;top:18px;right:15px;z-index:30;border:1px solid #d9c17b;border-radius:30px;background:#142d4bdd;color:white;padding:10px 16px;font-size:13px}
-footer{padding:35px 15px;color:#e3c77f;font-size:15px}
-@media(max-width:380px){.gifts{gap:10px}.gift{min-height:145px}.gift .emoji{font-size:45px}}
-</style>
-</head>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#061329;color:#fff;font-family:Georgia,'Times New Roman',serif}body{min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#17345b 0,#08172f 55%,#030a18 100%)}
+.stage{position:relative;width:min(100vw,calc((100svh - 20px)*.86));height:min(96svh,calc(100vw/.86));max-height:100svh;aspect-ratio:0.86;overflow:hidden;box-shadow:0 0 50px #d89b3c44;border:1px solid #d7bd8a;border-radius:16px;background:#07152e}
+.scene{position:absolute;inset:0;display:none;animation:fade .7s ease}.scene.active{display:block}.scene img{width:100%;height:100%;object-fit:contain;display:block}.hotspot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:24px;outline-offset:4px}.hotspot:focus-visible{outline:2px solid #ffe5a1}.entrance{left:19%;right:19%;bottom:9%;height:14%}.parol{left:25%;right:25%;top:19%;height:48%;border-radius:50%}.ready{left:17%;right:17%;bottom:8%;height:16%}.gift{width:34%;height:28%;}.g1{left:8%;top:31%}.g2{right:8%;top:31%}.g3{left:8%;top:62%}.g4{right:8%;top:62%}
+.music{position:absolute;z-index:10;right:12px;top:12px;border:1px solid #f5d89b;background:#091a32dc;color:#ffe6b1;border-radius:22px;padding:9px 13px;font-size:13px;box-shadow:0 0 16px #ffc75b66;cursor:pointer}.back{position:absolute;z-index:10;left:12px;top:12px;border:1px solid #f5d89b;background:#091a32dc;color:#ffe6b1;border-radius:22px;padding:8px 12px;cursor:pointer;display:none}.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-12px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}.modal{position:absolute;z-index:20;inset:0;background:#020817c9;display:none;place-items:center;padding:24px}.modal.show{display:grid}.paper{max-width:330px;text-align:center;padding:28px 22px;border:1px solid #f4d28d;border-radius:18px;background:linear-gradient(145deg,#132b4d,#07152c);box-shadow:0 0 32px #f5bd5570}.paper h2{color:#ffe2a4;margin:0 0 12px}.paper p{line-height:1.6;margin:0 0 20px}.paper button{border:1px solid #f5d89b;background:#7d1520;color:white;border-radius:22px;padding:10px 22px;font:inherit;cursor:pointer}@keyframes fall{to{transform:translateY(110vh) translateX(25px);opacity:.1}}@keyframes fade{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+@media(min-width:700px){.stage{width:min(470px,calc((100svh - 24px)*.86));height:min(96svh,calc(470px/.86))}}
+</style></head>
 <body>
 <div class="snow" id="snow"></div>
-<section id="entrance">
- <div class="eyebrow">A SPECIAL GREETING FOR YOU</div>
- <h1 class="main-title">Someone sent you<br>a little light ✨</h1>
- <div class="parol">
-  <svg viewBox="0 0 200 200" aria-label="Christmas parol">
-   <circle cx="100" cy="100" r="85" fill="none" stroke="#f4cc68" stroke-width="3"/>
-   <polygon points="100,5 122,72 194,72 136,115 158,187 100,143 42,187 64,115 6,72 78,72" fill="#e93655" stroke="#ffd46a" stroke-width="5"/>
-   <polygon points="100,35 117,84 169,84 127,115 144,164 100,135 56,164 73,115 31,84 83,84" fill="#20b979"/>
-   <circle cx="100" cy="100" r="18" fill="#ffe08a"/>
-   <path d="M75 178 Q65 193 70 205 M100 180 Q95 197 105 210 M125 178 Q135 193 130 205" fill="none" stroke="#f4cc68" stroke-width="3"/>
-  </svg>
- </div>
- <p class="sub">Tap the button to open your Christmas surprise.</p>
- <button class="open-btn" onclick="openGreeting()">Open Your Greeting 🎁</button>
-</section>
-<main id="main">
- <button class="music" id="musicBtn" onclick="toggleMusic()">🔇 Music Off</button>
- <section class="hero">
-  <div class="eyebrow">WITH LOVE & WARM WISHES</div>
-  <h1>Merry Christmas<br>and a Happy New Year!</h1>
-  <p>May your home be filled with warmth,<br>your heart with peace, and your days<br>with countless reasons to smile.</p>
-  <div class="tree">🎄</div>
-  <h2 class="section-title">A Few Little Gifts for You</h2>
-  <p>Choose a gift and discover your special wish. ✨</p>
- </section>
- <section class="gifts">
-  <button class="gift" onclick="showGift(0)"><span class="emoji">🎁</span><span>Gift of Joy</span></button>
-  <button class="gift" onclick="showGift(1)"><span class="emoji">💝</span><span>Gift of Love</span></button>
-  <button class="gift" onclick="showGift(2)"><span class="emoji">⭐</span><span>Gift of Hope</span></button>
-  <button class="gift" onclick="showGift(3)"><span class="emoji">✨</span><span>Gift of Blessings</span></button>
- </section>
- <footer>May the coming year bring beautiful beginnings.<br><br>Made with ❤️ just for you.</footer>
+<main class="stage" aria-label="Christmas greeting from Jay Al">
+<button class="music" id="music">♫ Music Off</button><button class="back" id="back">← Back</button>
+<section class="scene active" id="s0"><img src="entrance.jpg" alt="Snowy Christmas village entrance with glowing lights"><button class="hotspot entrance" aria-label="Continue to the parol" onclick="go(1)"></button></section>
+<section class="scene" id="s1"><img src="parol.jpg" alt="Glowing Filipino Christmas parol in a snowy village"><button class="hotspot parol" aria-label="Light the parol" onclick="go(2)"></button></section>
+<section class="scene" id="s2"><img src="greeting.jpg" alt="Your Christmas greeting is ready"><button class="hotspot ready" aria-label="Open the gifts" onclick="go(3)"></button></section>
+<section class="scene" id="s3"><img src="gifts.jpg" alt="Four glowing golden Christmas gifts"><button class="hotspot gift g1" aria-label="Open gift one" onclick="gift(0)"></button><button class="hotspot gift g2" aria-label="Open gift two" onclick="gift(1)"></button><button class="hotspot gift g3" aria-label="Open gift three" onclick="gift(2)"></button><button class="hotspot gift g4" aria-label="Open gift four" onclick="gift(3)"></button></section>
+<div class="modal" id="modal"><div class="paper"><h2 id="mtitle"></h2><p id="mtext"></p><button onclick="closeGift()">Close</button></div></div>
 </main>
-<div id="messageBox" onclick="closeGift(event)">
- <div class="message">
-  <div style="font-size:55px" id="giftEmoji">🎁</div>
-  <h2 id="giftTitle"></h2><p id="giftMessage"></p>
-  <button class="close" onclick="closeGift()">Close ✨</button>
- </div>
-</div>
-<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
 <script>
-const snow=document.getElementById('snow');
-for(let i=0;i<45;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';snow.appendChild(f)}
-const audio=document.getElementById('bgMusic');let musicPlaying=false;
-async function openGreeting(){
- document.getElementById('entrance').classList.add('hide');
- document.getElementById('main').style.display='block';
- try{audio.volume=.45;await audio.play();musicPlaying=true}catch(e){musicPlaying=false}
- updateMusicButton();
-}
-function updateMusicButton(){document.getElementById('musicBtn').textContent=musicPlaying?'🔊 Music On':'🔇 Music Off'}
-async function toggleMusic(){
- if(musicPlaying){audio.pause();musicPlaying=false}
- else{try{await audio.play();musicPlaying=true}catch(e){alert('Please upload music.mp3 to the same repository folder as index.html.')}}
- updateMusicButton();
-}
-const gifts=[
- {emoji:'🎁',title:'The Gift of Joy',message:'May laughter fill your home, beautiful memories fill your heart, and happiness find you in the simplest moments.'},
- {emoji:'💝',title:'The Gift of Love',message:'May you always be surrounded by people who care, family who support you, and love that makes every day meaningful.'},
- {emoji:'⭐',title:'The Gift of Hope',message:'Whatever challenges come your way, may you never lose hope. Every new day is another chance for a beautiful beginning.'},
- {emoji:'✨',title:'The Gift of Blessings',message:'May the coming year bring good health, abundant blessings, answered prayers, and endless opportunities for you and your family.'}
-];
-function showGift(i){const g=gifts[i];document.getElementById('giftEmoji').textContent=g.emoji;document.getElementById('giftTitle').textContent=g.title;document.getElementById('giftMessage').textContent=g.message;document.getElementById('messageBox').style.display='flex'}
-function closeGift(e){if(!e||e.target.id==='messageBox')document.getElementById('messageBox').style.display='none'}
-</script>
-</body>
-</html>
+const scenes=[...document.querySelectorAll('.scene')],back=document.getElementById('back');let current=0;
+function go(n){scenes[current].classList.remove('active');current=n;scenes[current].classList.add('active');back.style.display=n?'block':'none';if(n===1)startMusic()}
+back.onclick=()=>go(Math.max(0,current-1));
+const gifts=[['🎁 Gift of Joy','May your home be filled with laughter, happy memories, and little moments that make life beautiful.'],['❤️ Gift of Love','May love bring your family closer and remind you that you are never alone.'],['⭐ Gift of Hope','May every new day bring courage, brighter possibilities, and renewed hope.'],['👨‍👩‍👧‍👦 Gift of Blessings','Wishing you and your family good health, peace, protection, and countless blessings.']];
+function gift(i){document.getElementById('mtitle').textContent=gifts[i][0];document.getElementById('mtext').textContent=gifts[i][1];document.getElementById('modal').classList.add('show')}
+function closeGift(){document.getElementById('modal').classList.remove('show')}
+const snow=document.getElementById('snow');for(let i=0;i<48;i++){let f=document.createElement('i');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+let ctx=null,timer=null,on=false;function startMusic(){if(on)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();on=true;document.getElementById('music').textContent='♫ Music On';const notes=[261.63,329.63,392,523.25];let k=0;timer=setInterval(()=>{if(!on)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[k++%notes.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.2);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.25)},650)}catch(e){on=false}}
+function stopMusic(){on=false;clearInterval(timer);document.getElementById('music').textContent='♫ Music Off'}document.getElementById('music').onclick=()=>on?stopMusic():startMusic();
+</script></body></html>
