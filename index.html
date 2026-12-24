@@ -107,8 +107,12 @@ function closeModal(){document.getElementById('modal').classList.remove('show')}
 function replay(){closeModal();window.scrollTo({top:0,behavior:'smooth'})}
 for(let i=0;i<38;i++){let s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.opacity=.25+Math.random()*.65;s.style.fontSize=(8+Math.random()*13)+'px';s.style.animationDuration=(7+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';document.getElementById('snow').appendChild(s)}
 let audioCtx=null,playing=false,timer=null;
-function toggleMusic(){const btn=document.getElementById('musicBtn');if(playing){clearInterval(timer);playing=false;btn.textContent='♫ Play gentle Christmas chimes';return}
-try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();playing=true;btn.textContent='♫ Stop Christmas chimes';let notes=[659,784,880,784,659,587,523,587];let n=0;function chime(){if(!playing)return;let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[n++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.055,audioCtx.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.75);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.8)}chime();timer=setInterval(chime,520)}catch(e){btn.textContent='Audio unavailable in this browser'}}
+function startMusic(){if(playing)return;const btn=document.getElementById('musicBtn');try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playing=true;btn.textContent='♫ Christmas chimes: On';let notes=[659,784,880,784,659,587,523,587];let n=0;function chime(){if(!playing||!audioCtx)return;let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[n++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.9);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+1)}chime();timer=setInterval(chime,650)}catch(e){playing=false;btn.textContent='♫ Tap to play Christmas chimes'}}
+function toggleMusic(){const btn=document.getElementById('musicBtn');if(playing){clearInterval(timer);playing=false;btn.textContent='♫ Play gentle Christmas chimes';return}startMusic()}
+ // Try immediately; browsers such as iPhone Safari may require the first tap.
+window.addEventListener('load',()=>{startMusic()});
+window.addEventListener('pointerdown',()=>{if(!playing)startMusic()},{once:true});
+window.addEventListener('keydown',()=>{if(!playing)startMusic()},{once:true});
 </script>
 </body>
 </html>
