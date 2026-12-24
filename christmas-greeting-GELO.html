@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2c">
+  <title>A Christmas Wish from GELO</title>
+  <meta property="og:title" content="A Christmas Wish from GELO">
+  <meta property="og:description" content="A little Christmas message filled with love, joy, hope, and good vibes. Open your special greeting!">
+  <meta property="og:type" content="website">
+  <style>
+    * { box-sizing: border-box; }
+    :root { --gold:#f8d98a; --cream:#fff8e9; }
+    body {
+      margin:0; min-height:100vh; overflow:hidden; color:var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(35,105,93,.38), transparent 34%),
+        radial-gradient(circle at 15% 90%, rgba(130,35,46,.24), transparent 32%),
+        linear-gradient(145deg,#061522,#102d38 55%,#071522);
+    }
+    .stars, .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .star { position:absolute; width:2px; height:2px; background:#fff2c7; border-radius:50%; opacity:.7; animation:twinkle 3s infinite ease-in-out; }
+    @keyframes twinkle { 50% { opacity:.18; transform:scale(.55); } }
+    .snowflake { position:absolute; top:-12px; color:#fff; opacity:.8; animation:fall linear infinite; }
+    @keyframes fall { to { transform:translateY(110vh) translateX(35px) rotate(360deg); } }
+    .wrap { min-height:100vh; display:grid; place-items:center; padding:24px; position:relative; z-index:1; }
+    .card {
+      width:min(680px,100%); text-align:center; padding:clamp(28px,6vw,58px) clamp(22px,6vw,60px);
+      border:1px solid rgba(248,217,138,.55); border-radius:28px;
+      background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.045));
+      box-shadow:0 25px 90px rgba(0,0,0,.38), inset 0 0 35px rgba(255,255,255,.035);
+      backdrop-filter:blur(8px);
+    }
+    .eyebrow { color:var(--gold); letter-spacing:.28em; text-transform:uppercase; font:600 11px Arial,sans-serif; }
+    .tree { font-size:clamp(58px,12vw,92px); line-height:1.25; filter:drop-shadow(0 0 20px rgba(248,217,138,.35)); margin:10px 0; }
+    h1 { font-size:clamp(38px,8vw,66px); line-height:1.02; margin:8px 0 14px; color:#ffe7ad; font-weight:500; text-shadow:0 4px 24px rgba(248,217,138,.2); }
+    .from { color:#f5d99a; font:600 13px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; margin:20px 0 24px; }
+    .message { font-size:clamp(17px,3.5vw,21px); line-height:1.75; color:#fff9ec; margin:0 auto; max-width:520px; }
+    .wish { color:#f8d98a; font-style:italic; margin-top:22px; font-size:clamp(17px,3.5vw,21px); }
+    .rule { width:76px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:26px auto; }
+    .sign { font:600 12px Arial,sans-serif; letter-spacing:.2em; color:#f8d98a; text-transform:uppercase; }
+    .open-screen { position:fixed; inset:0; z-index:5; display:grid; place-items:center; padding:24px; background:rgba(3,13,22,.94); transition:opacity .8s, visibility .8s; }
+    .open-screen.hidden { opacity:0; visibility:hidden; }
+    .open-box { text-align:center; max-width:440px; }
+    .open-box .gift { font-size:76px; animation:bob 2s ease-in-out infinite; }
+    @keyframes bob { 50% { transform:translateY(-9px); } }
+    .open-box h2 { color:#ffe7ad; font-size:clamp(30px,7vw,44px); font-weight:500; margin:14px 0; }
+    .open-box p { color:#e8e0d0; font:15px/1.6 Arial,sans-serif; }
+    button { border:0; border-radius:999px; padding:15px 28px; margin-top:16px; background:linear-gradient(135deg,#ffe7ad,#d8aa50); color:#26313a; font-weight:700; letter-spacing:.04em; cursor:pointer; box-shadow:0 8px 28px rgba(216,170,80,.25); }
+    button:hover { transform:translateY(-2px); }
+    .footer { position:fixed; bottom:14px; left:0; right:0; text-align:center; color:rgba(255,248,233,.55); font:10px Arial,sans-serif; letter-spacing:.12em; z-index:2; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="snow" id="snow"></div>
+
+  <div class="open-screen" id="openScreen">
+    <div class="open-box">
+      <div class="gift">🎁</div>
+      <div class="eyebrow">A little surprise for you</div>
+      <h2>Your Christmas Wish Awaits</h2>
+      <p>Someone special has a warm Christmas message just for you.</p>
+      <button id="openBtn" type="button">OPEN YOUR GREETING ✨</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Christmas greeting">
+      <div class="eyebrow">A season of love, hope & joy</div>
+      <div class="tree" aria-hidden="true">🎄</div>
+      <h1>Merry<br>Christmas!</h1>
+      <div class="from">A Christmas Wish from GELO</div>
+      <p class="message">
+        May your home be filled with laughter, your heart with peace,
+        and your days with countless reasons to smile.
+        May this season bring new hope, brighter beginnings,
+        and beautiful moments with the people who matter most.
+      </p>
+      <div class="rule"></div>
+      <p class="wish">Keep smiling, spread kindness, and share the good vibes!</p>
+      <div class="rule"></div>
+      <div class="sign">With warm wishes, GELO ❤️</div>
+    </section>
+  </main>
+  <div class="footer">MAY YOUR CHRISTMAS BE BRIGHT ✦</div>
+
+  <script>
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 55; i++) {
+      const s = document.createElement('i');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      stars.appendChild(s);
+    }
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 42; i++) {
+      const f = document.createElement('span');
+      f.className = 'snowflake';
+      f.textContent = Math.random() > .5 ? '❄' : '·';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.fontSize = (8 + Math.random() * 12) + 'px';
+      f.style.animationDuration = (7 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 15) + 's';
+      snow.appendChild(f);
+    }
+    document.getElementById('openBtn').addEventListener('click', () => {
+      document.getElementById('openScreen').classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
