@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pamaskong Bati mula kay Jay</title>
+<title>A Christmas Greeting from Jay</title>
 <style>
 :root{color-scheme:dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(#0b1440,#2a1b52);background-attachment:fixed;color:#fff8e7;font:17px/1.6 Georgia,serif;text-align:center;overflow-x:hidden}
@@ -17,16 +17,18 @@ button[hidden]{display:none}
 #parol{background:none;padding:0;width:min(82vw,20rem);filter:grayscale(.7) brightness(.6);transition:.8s}
 #parol.on{filter:drop-shadow(0 0 30px #ffd166)}
 .gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
-.gifts button{min-height:11rem;border-radius:18px;background:radial-gradient(circle,#fff 30%,#ffd166);border:4px solid #fff8e7;box-shadow:0 0 22px #ffd16699;color:#2a1b52;font-size:5.5rem;line-height:1.1;padding:.8rem}
-.gifts button.open{background:#fff8e7;font-size:1.1rem;line-height:1.5}
+.gifts button{min-height:11rem;border-radius:18px;background:linear-gradient(135deg,#ffffff2e,#ffffff0a);border:1px solid #ffffff55;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 #ffffff66,0 8px 24px #0004;color:#fff8e7;font-size:5.5rem;line-height:1.1;padding:.8rem}
+.gifts button.open{background:#ffffff26;font-size:1.1rem;line-height:1.5}
 #mute{position:fixed;top:12px;right:12px;z-index:2;font-size:.85rem}
 .bulb{fill:#fff6d5}
-#parol.on{animation:sway 4s ease-in-out infinite alternate}
 #parol.on .bulb{animation:blink .9s infinite}
-#parol.on .tas{animation:sway 1.8s ease-in-out infinite alternate}
 @keyframes blink{50%{opacity:.25}}
 @keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
 @media(prefers-reduced-motion:reduce){#parol,#parol *{animation:none!important}}
+#parol.on svg{animation:hue 4s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+#parol.on{animation:sway 3s ease-in-out infinite alternate}
+#parol.on .tas{animation:sway 1.8s ease-in-out infinite alternate}
 </style>
 </head>
 <body>
@@ -34,29 +36,30 @@ button[hidden]{display:none}
 <button id="mute">🔇 Music off</button>
 <main>
 <section id="s1">
-  <h1>May nagpadala sa'yo ng kaunting liwanag ✨</h1>
-  <button id="parol" aria-label="Pailawin ang parol">
+  <h1>Someone sent you a little light ✨</h1>
+  <button id="parol" aria-label="Light up the parol">
     <svg viewBox="0 0 320 380" width="100%"><defs><linearGradient id="r" x2="1" y2="1"><stop stop-color="#ff6b6b"/><stop offset="1" stop-color="#a4133c"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#f3722c"/></linearGradient><radialGradient id="c"><stop stop-color="#fff6d5"/><stop offset="1" stop-color="#ffb703"/></radialGradient></defs><path d="M160,160L123.6,109.8L160.0,22.0Z" fill="url(#r)"/><path d="M160,160L160.0,22.0L196.4,109.8Z" fill="url(#g)"/><path d="M160,160L196.4,109.8L291.2,117.4Z" fill="url(#r)"/><path d="M160,160L291.2,117.4L219.0,179.2Z" fill="url(#g)"/><path d="M160,160L219.0,179.2L241.1,271.6Z" fill="url(#r)"/><path d="M160,160L241.1,271.6L160.0,222.0Z" fill="url(#g)"/><path d="M160,160L160.0,222.0L78.9,271.6Z" fill="url(#r)"/><path d="M160,160L78.9,271.6L101.0,179.2Z" fill="url(#g)"/><path d="M160,160L101.0,179.2L28.8,117.4Z" fill="url(#r)"/><path d="M160,160L28.8,117.4L123.6,109.8Z" fill="url(#g)"/><path d="M160.0,22.0L196.4,109.8L291.2,117.4L219.0,179.2L241.1,271.6L160.0,222.0L78.9,271.6L101.0,179.2L28.8,117.4L123.6,109.8Z" fill="none" stroke="#ffe29a" stroke-width="5" stroke-linejoin="round"/><circle cx="160" cy="160" r="112" fill="none" stroke="#2ec4b6" stroke-width="10"/><circle cx="160" cy="160" r="112" fill="none" stroke="#ffe29a" stroke-width="2"/><circle class="bulb" cx="160.0" cy="48.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="189.0" cy="51.8" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="216.0" cy="63.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="239.2" cy="80.8" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="257.0" cy="104.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="268.2" cy="131.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="272.0" cy="160.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="268.2" cy="189.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="257.0" cy="216.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="239.2" cy="239.2" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="216.0" cy="257.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="189.0" cy="268.2" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="160.0" cy="272.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="131.0" cy="268.2" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="104.0" cy="257.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="80.8" cy="239.2" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="63.0" cy="216.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="51.8" cy="189.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="48.0" cy="160.0" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="51.8" cy="131.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="63.0" cy="104.0" r="4.5" style="animation-delay:0.6s"/><circle class="bulb" cx="80.8" cy="80.8" r="4.5" style="animation-delay:0.0s"/><circle class="bulb" cx="104.0" cy="63.0" r="4.5" style="animation-delay:0.3s"/><circle class="bulb" cx="131.0" cy="51.8" r="4.5" style="animation-delay:0.6s"/><circle cx="160" cy="160" r="48" fill="url(#c)" stroke="#ffe29a" stroke-width="4"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(0 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(45 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(90 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(135 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(180 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(225 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#e63946" opacity=".85" transform="rotate(270 160 160)"/><ellipse cx="160" cy="137" rx="9" ry="21" fill="#2ec4b6" opacity=".85" transform="rotate(315 160 160)"/><circle cx="160" cy="160" r="14" fill="#fff6d5"/><g class="tas" style="transform-origin:241px 272px"><circle cx="241" cy="280" r="15" fill="url(#g)" stroke="#ffe29a" stroke-width="3"/><path d="M241,294q-12,30 -24,50" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q-9,30 -18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q-6,30 -12,58" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q-3,30 -6,62" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q0,30 0,66" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q3,30 6,62" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q6,30 12,58" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q9,30 18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M241,294q12,30 24,50" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="tas" style="transform-origin:79px 272px"><circle cx="79" cy="280" r="15" fill="url(#g)" stroke="#ffe29a" stroke-width="3"/><path d="M79,294q-12,30 -24,50" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q-9,30 -18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q-6,30 -12,58" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q-3,30 -6,62" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q0,30 0,66" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q3,30 6,62" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q6,30 12,58" stroke="#2ec4b6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q9,30 18,54" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M79,294q12,30 24,50" stroke="#ffe29a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
   </button>
-  <p id="hint">I-tap ang parol para umilaw</p>
-  <button id="go" hidden>Buksan ang bati 🎁</button>
+  <p id="hint">Tap the parol to light it up</p>
+  <button id="go" hidden>Open your greeting 🎁</button>
 </section>
 <section id="s2" hidden>
-  <h1>Apat na regalo para sa'yo at sa pamilya mo</h1>
-  <p>I-tap ang bawat isa</p>
+  <h1>Four gifts for you and your family</h1>
+  <p>Tap each one to open it</p>
   <div class="gifts">
-    <button data-m="❤️ Pagmamahal: sana laging may yakap na naghihintay sa'yo pag-uwi.">🎁</button>
-    <button data-m="💪 Lakas: kayang-kaya mo ang anumang dala ng bagong taon.">🎁</button>
-    <button data-m="🙏 Pag-asa: ang mga dasal mo ay may sagot sa tamang panahon.">🎁</button>
-    <button data-m="🍚 Kasaganaan: sana hindi mawalan ng laman ang inyong hapag.">🎁</button>
+    <button data-m="❤️ Love: may there always be a warm hug waiting for you at home.">🎁</button>
+    <button data-m="💪 Strength: you can handle whatever the new year brings.">🎁</button>
+    <button data-m="🙏 Hope: may your prayers be answered at just the right time.">🎁</button>
+    <button data-m="🍚 Abundance: may your family table always be full.">🎁</button>
   </div>
-  <button id="last" hidden>Tingnan ang huling sorpresa 🎄</button>
+  <button id="last" hidden>See the last surprise 🎄</button>
 </section>
 <section id="s3" hidden>
-  <h1>Maligayang Pasko at Manigong Bagong Taon!</h1>
-  <p>Kung naging mabigat ang taon mo, tandaan mong nakarating ka pa rin dito. Sana mapuno ng tawanan ang inyong bahay, at magningning ka gaya ng parol sa gabi. 🌟</p>
-  <p>Nagmamahal,<br>Jay</p>
-  <button onclick="location.reload()">Ulitin ↻</button>
+  <h1>Merry Christmas and a Happy New Year!</h1>
+  <p>May this Christmas bring us more reasons to smile, more blessings to be thankful for, and more beautiful moments to cherish. Let's leave behind the worries, forgive what needs to be forgiven, and welcome the new days with hope, love, and positivity. Keep smiling, stay positive, and spread good vibes wherever you go!</p>
+  <p>Merry Christmas, everyone! Stay blessed, stay happy, and keep shining! 🌟</p>
+  <p>With love,<br>Jay</p>
+  <button onclick="location.reload()">Watch again ↻</button>
 </section>
 </main>
 <script>
