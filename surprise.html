@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Christmas Surprise from Jay</title>
+<meta property="og:title" content="A Christmas Surprise from Jay">
+<meta property="og:image" content="https://jayal024.github.io/chrismat-gretting-/surprise.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#c1121f,#3d0009);color:#fff;font:clamp(14px,2.1svh,18px)/1.45 system-ui,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:2}
+main{width:min(92vw,30rem);padding:12px 0}
+h1{font-size:clamp(1.8rem,6svh,3rem);line-height:1.1;margin:0 0 2svh}
+p{margin:0 0 1.5svh}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:.7rem 1.5rem;background:#ffd166;color:#3d0009;font-weight:700}
+button:focus-visible{outline:3px solid #fff}
+#box{background:none;font-size:min(40vw,24svh);padding:0;animation:shake 1.2s infinite}
+#box.hard{animation:shake .15s infinite}
+#count{font-size:min(50vw,30svh);font-weight:900;color:#ffd166;animation:zoom .9s infinite}
+#end{animation:boom .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes shake{0%,100%{rotate:0deg}20%{rotate:-10deg}40%{rotate:10deg}60%{rotate:-6deg}80%{rotate:6deg}}
+@keyframes zoom{from{scale:1.5;opacity:0}30%{opacity:1}to{scale:.8}}
+@keyframes boom{from{scale:0;rotate:-20deg}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+<section id="start">
+  <h1>WAIT! 😱<br>May surprise ka!</h1>
+  <button id="box" aria-label="Open the surprise">🎁</button>
+  <p id="tip">Tap the gift... if you dare!</p>
+</section>
+<div id="count" hidden></div>
+<section id="end" hidden>
+  <h1>🎉 MERRY CHRISTMAS! 🎄</h1>
+  <p>May this Christmas bring us more reasons to smile, more blessings to be thankful for, and more beautiful moments to cherish. Let's leave behind the worries, forgive what needs to be forgiven, and welcome the new days with hope, love, and positivity. Keep smiling, stay positive, and spread good vibes wherever you go!</p>
+  <p>Merry Christmas, everyone! Stay blessed, stay happy, and keep shining! 🌟</p>
+  <p>From: Jay</p>
+  <button onclick="location.reload()">Surprise me again ↻</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+let ac,taps=0,bits=[];
+function beep(f,d,delay=0){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
+  o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function burst(){for(let i=0;i<220;i++){const a=Math.random()*6.28,v=3+Math.random()*11;
+  bits.push({x:c.width/2,y:c.height/2,dx:Math.cos(a)*v,dy:Math.sin(a)*v-4,h:Math.random()*360,l:140})}}
+$('box').onclick=()=>{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  beep(300+taps*150,.2);
+  if(++taps===1){$('box').classList.add('hard');$('tip').textContent='Isa pa! Malapit na! 👀';return}
+  if(taps>2)return;
+  $('start').hidden=true;$('count').hidden=false;
+  let n=3;
+  (function tick(){
+    if(n){$('count').textContent=n--;beep(500,.3);setTimeout(tick,900);return}
+    $('count').hidden=true;$('end').hidden=false;
+    [523,659,784,1047,784,1047].forEach((f,i)=>beep(f,.4,i*.15));
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){burst();setTimeout(burst,700);setTimeout(burst,1500)}
+  })();
+};
+(function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(p=>p.l-->0);
+  bits.forEach(p=>{p.dx*=.98;p.dy=p.dy*.98+.2;p.x+=p.dx;p.y+=p.dy;x.fillStyle=`hsl(${p.h},100%,60%)`;x.fillRect(p.x,p.y,7,4+Math.abs(Math.sin(p.l/6))*7)});
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
