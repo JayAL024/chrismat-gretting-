@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build the Christmas Tree - from Jay</title>
+<meta property="og:title" content="Build the Christmas Tree - from Jay">
+<meta property="og:image" content="https://jayal024.github.io/chrismat-gretting-/dots.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:linear-gradient(#06283d,#0b1440);color:#fff;font:clamp(14px,2.1svh,18px)/1.45 system-ui,sans-serif;text-align:center}
+main{width:min(94vw,30rem);padding:8px 0}
+h1{font-size:clamp(1.5rem,4.5svh,2.4rem);line-height:1.2;margin:0 0 1svh}
+p{margin:0 0 1.4svh}
+[hidden]{display:none!important}
+svg{width:100%;max-height:70svh;touch-action:manipulation}
+.d{cursor:pointer}.d .v{fill:#fff}.d text{fill:#06283d;font:700 13px system-ui;text-anchor:middle}
+.d.next .v{fill:#ffd166;animation:p .8s infinite alternate}
+.d.done .v{fill:#2ec4b6}
+#line{fill:none;stroke:#7ddf64;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;transition:fill 1s}
+.full #line{fill:#1f8a4c}.full .d{display:none}
+.deco{opacity:0;transition:opacity 1s}.full .deco{opacity:1}
+.deco circle{animation:p .6s infinite alternate}
+@keyframes p{to{opacity:.4}}
+button{font:700 1rem system-ui;border:0;border-radius:99px;padding:.7rem 1.5rem;background:#ffd166;color:#06283d;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="game">
+  <h1>Connect the dots! 🎄</h1>
+  <p id="tip">Tap the numbers in order, start at 1</p>
+  <svg id="s" viewBox="0 0 300 355">
+    <polyline id="line"/>
+    <g class="deco"><path d="M150 3l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#ffd166"/>
+      <circle cx="140" cy="90" r="8" fill="#e63946"/><circle cx="175" cy="160" r="8" fill="#ffd166"/><circle cx="115" cy="170" r="8" fill="#2ec4b6"/><circle cx="90" cy="250" r="8" fill="#ffd166"/><circle cx="160" cy="235" r="8" fill="#e63946"/><circle cx="215" cy="255" r="8" fill="#2ec4b6"/></g>
+  </svg>
+</section>
+<section id="end" hidden>
+  <h1>Merry Christmas! 🎄✨</h1>
+  <p>May this Christmas bring us more reasons to smile, more blessings to be thankful for, and more beautiful moments to cherish. Let's leave behind the worries, forgive what needs to be forgiven, and welcome the new days with hope, love, and positivity. Keep smiling, stay positive, and spread good vibes wherever you go!</p>
+  <p>Merry Christmas, everyone! Stay blessed, stay happy, and keep shining! 🌟</p>
+  <p>From: Jay</p>
+  <button onclick="location.reload()">Play again ↻</button>
+</section>
+</main>
+<script>
+const pts=[[150,25],[200,100],[174,100],[235,185],[201,185],[268,280],[172,280],[172,335],[128,335],[128,280],[32,280],[99,185],[65,185],[126,100],[100,100]];
+const s=document.getElementById('s'),line=document.getElementById('line');
+let n=0;
+const dots=pts.map(([x,y],i)=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','d');
+  g.innerHTML=`<circle cx="${x}" cy="${y}" r="12.5" fill="transparent" stroke="transparent" stroke-width="10"/><circle class="v" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+4.5}">${i+1}</text>`;
+  g.onclick=()=>{
+    if(i!==n)return;
+    g.setAttribute('class','d done');n++;
+    line.setAttribute('points',pts.slice(0,n).join(' '));
+    if(n<pts.length){dots[n].classList.add('next');return}
+    line.setAttribute('points',[...pts,pts[0]].join(' '));
+    s.classList.add('full');document.getElementById('tip').textContent='You did it! 🎉';
+    setTimeout(()=>{document.getElementById('game').hidden=true;document.getElementById('end').hidden=false},2500);
+  };
+  s.appendChild(g);return g;
+});
+dots[0].classList.add('next');
+</script>
+</body>
+</html>
